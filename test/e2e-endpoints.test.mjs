@@ -59,6 +59,16 @@ const ctx = {
 
 const { apply } = await import(`file:///${PKG.replaceAll("\\", "/")}/lib/index.js`);
 apply(ctx);
+
+// The production plugin is intentionally inert outside Windows. Verify that
+// contract without falling through into the Windows-only endpoint assertions.
+if (!isWindows) {
+  check(routes.length === 0, "non-Windows apply stays inert");
+  console.log("");
+  console.log(pass ? "ALL E2E TESTS PASSED" : "SOME E2E TESTS FAILED");
+  process.exit(pass ? 0 : 1);
+}
+
 check(routes.length === 2, "two routes registered");
 const statusRoute = routes.find((r) => r.path === "/api/approval-popup/status");
 const respondRoute = routes.find((r) => r.path === "/api/approval-popup/respond");

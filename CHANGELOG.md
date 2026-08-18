@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Avoid a PowerShell 7 automatic-variable name collision in the syntax test.
 - Refresh installed package files on repeated installs while preserving the
   existing plugin registration.
+- Make the endpoint E2E test assert the intentional non-Windows inert path
+  before running Windows-only route checks.
 
 ## [0.1.0] - 2026-08-14
 
