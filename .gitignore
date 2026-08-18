@@ -1,0 +1,14 @@
+# DSH profile artifacts
+profiles/
+*.log
+dsh-approval-popup.log
+
+# Node
+node_modules/
+
+# PowerShell / editors
+*.ps1.bak
+
+# OS
+Thumbs.db
+.DS_Store

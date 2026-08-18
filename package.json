@@ -1,0 +1,32 @@
+{
+  "name": "@featboy/dsh-approval-popup",
+  "version": "0.1.0",
+  "private": false,
+  "description": "DSH host plugin: Windows desktop popup with Approve/Reject buttons whenever any session requests approval (bottom-right notification style, rounded dark card with amber border, slide animations, stacking, Web-UI sync dismissal)",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./popup.ps1": "./popup.ps1",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "approval",
+    "popup",
+    "windows",
+    "plugin"
+  ],
+  "os": [
+    "win32"
+  ],
+  "license": "MIT",
+  "author": "FeatBoy",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-host-apiproxy": "0.1.0-rc.6"
+  }
+}

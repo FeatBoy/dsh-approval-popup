@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test-linux:
+    name: Test (ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Node syntax check
+        run: node --check lib/index.js
+
+      - name: Unit tests
+        run: node test/unit.test.mjs
+
+      - name: Endpoint E2E tests (inert platform path included)
+        run: node test/e2e-endpoints.test.mjs
+
+      - name: PowerShell syntax checks
+        shell: pwsh
+        run: pwsh test/popup-syntax.test.ps1
+
+      - name: Install/uninstall tests
+        shell: pwsh
+        run: pwsh test/install.test.ps1
+
+  test-windows:
+    name: Test (windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Node syntax check
+        run: node --check lib/index.js
+
+      - name: Unit tests
+        run: node test/unit.test.mjs
+
+      - name: Endpoint E2E tests
+        run: node test/e2e-endpoints.test.mjs
+
+      - name: PowerShell syntax checks (incl. WPF XAML parse)
+        shell: pwsh
+        run: pwsh test/popup-syntax.test.ps1
+
+      - name: Install/uninstall tests
+        shell: pwsh
+        run: pwsh test/install.test.ps1
